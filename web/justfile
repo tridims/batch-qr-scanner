@@ -1,0 +1,25 @@
+set shell := ["bash", "-c"]
+
+dev: _check-wasm
+    bun run dev
+
+build: _check-wasm
+    bun run build
+
+start:
+    bun run start
+
+lint:
+    bun run lint
+
+serve:
+    python scripts/serve.py
+
+_check-wasm:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -f "wasm/batch_qr_scanner_lib_bg.wasm" ]; then
+        echo "[web] wasm artifacts missing from web/wasm/." >&2
+        echo "Run 'just wasm' from the repo root first." >&2
+        exit 1
+    fi

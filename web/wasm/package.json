@@ -1,0 +1,16 @@
+{
+  "name": "batch-qr-scanner-lib",
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "batch_qr_scanner_lib_bg.wasm",
+    "batch_qr_scanner_lib.js",
+    "batch_qr_scanner_lib.d.ts"
+  ],
+  "main": "batch_qr_scanner_lib.js",
+  "types": "batch_qr_scanner_lib.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
